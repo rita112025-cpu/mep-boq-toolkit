@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# 測試過程中產生的合成資料與截圖（不含真實業務資料，但保持 repo 乾淨）
+demo/
+
+# 真實標單、真實報表、任何非合成測試資料
+# 若有實際案場檔案請自行確認檔名不在以下白名單之外
+*.xlsx
+*.xlsm
+*.xls
+*.dxf
+*.dwg
+!requirements.txt
+
+# 例外：demo_run.py 會自行產生 demo/ 內容，不需要人工建立或上傳範例檔
+# 若要保留範例輸出供展示，可手動移除上面對應的忽略規則後單獨加入特定檔案
+
+# 作業系統與編輯器雜項
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
