@@ -1,0 +1,99 @@
+# field_mapping.yaml
+#
+# 重要聲明：
+# target_schema 底下的欄位名稱（WBS_ELEMENT / PURCHASING_DOC / ... ）是根據
+# MEP 採購與成本控制常見情境（WBS 編碼、SAP PO 欄位、GL 科目、成本中心）
+# 自行設計的「示意性」目標欄位，並未逐一比對特定 SAP S/4HANA 版本、
+# 特定 Migration Object 的官方 XML 範本檔案內容（因未持有該檔案，無法逐欄核對）。
+# 實際串接 SAP 匯入流程前，務必以貴公司系統實際下載的範本檔案為準，
+# 重新核對本檔案的欄位名稱、必填規則與資料型別。
+#
+# source_aliases 是「原始 Excel 可能出現的欄位名稱」對應到 target_schema 的 key，
+# 目前列出的別名是常見命名習慣範例，非窮舉，實際使用時應依真實檔案持續擴充。
+
+target_schema:
+  - key: wbs_element
+    label: WBS_ELEMENT
+    required: true
+    dtype: str
+    description: WBS 編碼
+
+  - key: purchasing_doc
+    label: PURCHASING_DOC
+    required: false
+    dtype: str
+    description: 採購單號（PO）
+
+  - key: purchasing_doc_item
+    label: PURCHASING_DOC_ITEM
+    required: false
+    dtype: str
+    description: 採購單項次
+
+  - key: material_description
+    label: MATERIAL_DESCRIPTION
+    required: true
+    dtype: str
+    description: 品名/規格說明
+
+  - key: quantity
+    label: QUANTITY
+    required: true
+    dtype: float
+    description: 數量
+
+  - key: unit_of_measure
+    label: BASE_UNIT_OF_MEASURE
+    required: true
+    dtype: str
+    description: 單位
+
+  - key: unit_price
+    label: UNIT_PRICE
+    required: true
+    dtype: float
+    description: 單價（未稅）
+
+  - key: currency
+    label: CURRENCY
+    required: false
+    dtype: str
+    description: 幣別，預設 TWD
+
+  - key: gl_account
+    label: GL_ACCOUNT
+    required: false
+    dtype: str
+    description: 總帳科目
+
+  - key: cost_center
+    label: COST_CENTER
+    required: false
+    dtype: str
+    description: 成本中心
+
+  - key: vendor_code
+    label: VENDOR_CODE
+    required: false
+    dtype: str
+    description: 廠商代碼
+
+  - key: vendor_name
+    label: VENDOR_NAME
+    required: true
+    dtype: str
+    description: 廠商名稱
+
+source_aliases:
+  wbs_element: ["WBS", "WBS編碼", "WBS 編碼", "WBS代碼", "wbs_code", "工項代碼"]
+  purchasing_doc: ["PO", "PO單號", "採購單號", "訂單號碼", "PO NO", "PO_NO"]
+  purchasing_doc_item: ["PO項次", "項次", "PO ITEM", "料號項次"]
+  material_description: ["品名", "品名規格", "料件說明", "材料名稱", "品項說明", "Description", "規格說明"]
+  quantity: ["數量", "Qty", "QTY", "數量(式)"]
+  unit_of_measure: ["單位", "UOM", "計量單位"]
+  unit_price: ["單價", "未稅單價", "Unit Price", "單價(未稅)"]
+  currency: ["幣別", "Currency", "幣值"]
+  gl_account: ["科目", "總帳科目", "GL科目", "會計科目"]
+  cost_center: ["成本中心", "CC", "Cost Center"]
+  vendor_code: ["廠商代碼", "供應商代碼", "Vendor Code"]
+  vendor_name: ["廠商", "廠商名稱", "供應商", "供應商名稱", "Vendor"]
